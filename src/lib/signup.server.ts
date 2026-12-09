@@ -3,9 +3,13 @@ import type { Database } from "@/integrations/supabase/types";
 
 export type SignupResult = { ok: true; already: boolean } | { ok: false };
 
-export async function insertDropSignup(email: string, source: string): Promise<SignupResult> {
-  const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
-  const supabasePublic = createClient<Database>(process.env["SUPABASE_URL"]!, key, {
+export async function insertDropSignup(
+  email: string,
+  source: string,
+  url: string,
+  key: string,
+): Promise<SignupResult> {
+  const supabasePublic = createClient<Database>(url, key, {
     auth: { storage: undefined, persistSession: false, autoRefreshToken: false },
     // Opaque sb_ keys aren't JWTs; send only apikey, not the default Authorization bearer.
     global: {

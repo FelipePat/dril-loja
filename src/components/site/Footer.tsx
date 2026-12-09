@@ -49,7 +49,7 @@ export function Footer() {
       </div>
       <p
         aria-hidden="true"
-        className="mt-8 select-none overflow-hidden text-center font-display text-[34vw] leading-[0.78] tracking-tight text-background md:text-[30vw]"
+        className="mt-8 select-none overflow-hidden text-center font-display text-[150px] sm:text-[270px] lg:text-[420px] leading-[0.78] tracking-normal text-background"
       >
         DRIL
       </p>

@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,4 +28,12 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
+
+## Application architecture
+
+- Keep the shared storefront shell and cart provider in the root route so carts survive page navigation.
+- Keep catalog and cart rules in client-safe modules with unit tests; checkout is explicitly simulated, never a real order.
+- Store early-access sign-ups through a validated server function using an insert-only public client; visitors cannot read the list.
+- Use semantic global design tokens and branded button variants; asset pointer files hold site media.
